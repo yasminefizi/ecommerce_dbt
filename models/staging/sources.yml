@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: dbt-freelance-lab
+    schema: ecommerce_raw
+    tables:
+      - name: orders
+      - name: customers
