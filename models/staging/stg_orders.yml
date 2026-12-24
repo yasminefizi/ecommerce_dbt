@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Commandes dédupliquées, une ligne par order_id (dernière version)"
+    columns:
+      - name: order_id
+        description: "identifiant unique de la commande"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: status
+        description: "status de la commande"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['PENDING', 'SUCCESS', 'FAILED', 'CANCELLED']
+
+      - name: customer_id
+        description: "identifiant du client lié à la commande"
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id

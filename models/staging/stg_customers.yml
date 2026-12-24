@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "table clients"
+    columns:
+      - name: customer_id
+        description: "identifiant unique du client"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: name
+        description: "nom du client"
+        data_tests:
+          - not_null
