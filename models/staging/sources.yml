@@ -2,8 +2,16 @@ version: 2
 
 sources:
   - name: raw
+    description: "Données brutes e-commerce chargées dans BigQuery"
     database: dbt-freelance-lab
     schema: ecommerce_raw
     tables:
       - name: orders
+        description: "Commandes brutes, plusieurs versions possibles par order_id"
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 1, period: day}
+            error_after: {count: 3, period: day}
       - name: customers
+        description: "Clients bruts, plusieurs versions possibles par customer_id"
