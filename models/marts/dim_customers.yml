@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension client : une ligne par client avec un résumé de son activité"
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - customer_id
+              - name
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client"
+        data_tests:
+          - not_null
+          - unique
+      - name: name
+        description: "Nom du client"
+      - name: city
+        description: "Dernière ville connue"
+      - name: nb_orders
+        description: "Nombre total de commandes du client"
+      - name: nb_success_orders
+        description: "Nombre de commandes au statut SUCCESS"
+      - name: total_success_amount
+        description: "Somme des montants des commandes au statut SUCCESS"

@@ -3,6 +3,10 @@ version: 2
 models:
   - name: stg_orders
     description: "Commandes dédupliquées, une ligne par order_id (dernière version)"
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "amount > 0"
     columns:
       - name: order_id
         description: "identifiant unique de la commande"
