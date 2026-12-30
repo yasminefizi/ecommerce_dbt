@@ -1,0 +1,18 @@
+ecommerce_dbt:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: service-account-json
+      project: dbt-freelance-lab
+      dataset: ecommerce_ci
+      threads: 4
+      location: EU
+      keyfile_json:
+        type: service_account
+        project_id: dbt-freelance-lab
+        private_key_id: fake
+        private_key: "-----BEGIN PRIVATE KEY-----\nfake\n-----END PRIVATE KEY-----\n"
+        client_email: fake@dbt-freelance-lab.iam.gserviceaccount.com
+        client_id: "0"
+        token_uri: https://oauth2.googleapis.com/token

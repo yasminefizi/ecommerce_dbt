@@ -1,7 +1,13 @@
 {{ config(
     materialized='incremental',
     incremental_strategy='merge',
-    unique_key='order_id'
+    unique_key='order_id',
+    partition_by={
+        'field': 'updated_at',
+        'data_type': 'timestamp',
+        'granularity': 'day'
+    },
+    cluster_by=['customer_id']
 ) }}
 
 WITH source_orders AS (
