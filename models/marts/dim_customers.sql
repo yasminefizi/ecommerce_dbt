@@ -11,7 +11,7 @@ orders_agg as (
         customer_id,
         count(*) as nb_orders,
         countif(status='SUCCESS') as nb_success_orders,
-        sum(if(status='SUCCESS', amount, 0)) as total_success_amount
+        {{ success_amount('amount', 'status') }} as total_success_amount
     from orders
     group by customer_id
 )
