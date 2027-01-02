@@ -2,7 +2,7 @@
 
 {{
     config(
-        target_schema='ecommerce_dev',
+        target_schema=target.schema,
         unique_key='customer_id',
         strategy='timestamp',
         updated_at='updated_at'

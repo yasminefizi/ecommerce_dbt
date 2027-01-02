@@ -4,14 +4,24 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
-  dbt-parse:
+  dbt-build:
     runs-on: ubuntu-latest
     env:
       DBT_PROFILES_DIR: ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/192520286399/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: dbt-dev@dbt-freelance-lab.iam.gserviceaccount.com
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -24,5 +34,5 @@ jobs:
       - name: Install packages
         run: dbt deps
 
-      - name: Parse project
-        run: dbt parse
+      - name: dbt build
+        run: dbt build
